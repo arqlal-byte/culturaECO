@@ -216,7 +216,7 @@ body.jarvis-intro-open{overflow:hidden}
     .connection-gif{width:24px;height:24px;flex:0 0 24px;background:center/contain no-repeat url("data:image/gif;base64,R0lGODlhGAAYAIMAAAAAABRBaSBXfSxtkTiDpUSZuVCvzVzF4Wjb9QAAAAAAAAAAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQJCgAAACwAAAAAGAAYAAAIVwABCBxIsKDBgwgTKlzI0GCAhgkDSIQoEEHBhwMFLETAEaGAjxsVaqRIsqRJigcoDjB4oGXDATBZqjxJ06QBhQQWGtiJkIBPnThNFqgJoIBRokOJKm0YEAAh+QQJCgAAACwDAAMAEwATAIMAAAAUQWkgV30sbZE4g6VEmblQr81cxeFo2/UAAAAAAAAAAAAAAAAAAAAAAAAAAAAITwABCBw4EAHBgwgFIliYkOCBgwYHBkB4oGLDABgpNhQ4caPHjyBDIjQgEoAAAAZShhTAEmXJkyVjeizgcQDCAjgbDth5s2ZIAjIJCA26MSAAIfkECQoAAAAsAwADABMAEwCDAAAAFEFpIFd9LG2ROIOlRJm5UK/NXMXhaNv1AAAAAAAAAAAAAAAAAAAAAAAAAAAACE8AAQgcOPAAwYMIBR5YmJCggYMGByJAaKBiQwQYKTYUOHGjx48gQyIsIBJAAAAFUoYMwBJlyZMlY3ok4FEAQgI4GwrYebNmyAEyBwgNujEgACH5BAkKAAAALAMAAwATABMAgwAAABRBaSBXfSxtkTiDpUSZuVCvzVzF4Wjb9QAAAAAAAAAAAAAAAAAAAAAAAAAAAAhPAAEIHDjQAMGDCAUaWJiQYIGDBgceQFigYsMDGCk2FDhxo8ePIEMiJCASAAIABFKGRMASZcmTJWN6HOAxAMIBOBsG2HmzZkgBMgUIDboxIAAh+QQJCgAAACwDAAMAEwATAIMAAAAUQWkgV30sbZE4g6VEmblQr81cxeFo2/UAAAAAAAAAAAAAAAAAAAAAAAAAAAAITwABCBw4sADBgwgFFliYkCCBgwYHGkBIoGJDAxgpNhQ4caPHjyBDIhwgEsABAANShjzAEmXJkyVjehTgEQFCATgbIth5s2bIADIDCA26MSAAIfkECQoAAAAsAwADABMAEwCDAAAAFEFpIFd9LG2ROIOlRJm5UK/NXMXhaNv1AAAAAAAAAAAAAAAAAAAAAAAAAAAACE8AAQgcOJAAwYMIBRJYmJDggIMGBxZAOKBiwwIYKTYUOHGjx48gQyIUIBKAAQACUoY0wBJlyZMlY3oM4PEAwgA4Gx7YebNmSAQyEQgNujEgACH5BAkKAAAALAMAAwATABMAgwAAABRBaSBXfSxtkTiDpUSZuVCvzVzF4Wjb9QAAAAAAAAAAAAAAAAAAAAAAAAAAAAhPAAEIHDhwAMGDCAUOWJiQoICDBgcSQCigYkMCGCk2FDhxo8ePIEMiDCASQAEAAVKGLMASZcmTJWN6RODRAEIEOBsa2HmzZsgDMg8IDboxIAAh+QQJCgAAACwDAAMAEwATAIMAAAAUQWkgV30sbZE4g6VEmblQr81cxeFo2/UAAAAAAAAAAAAAAAAAAAAAAAAAAAAITwABCBw4UADBgwgFCliYkGCAgwYHDkAYoGLDARgpNhQ4caPHjyBDIkQgEgABAAhShiTAEmXJkyVjejzgsQDCAzgbFth5s2ZIAzINCA26MSAAOw==")}
     .card.eval-share-card{grid-template-columns:52px minmax(0,1fr);cursor:default}
     .eval-share-card:active{transform:none}
-    .eval-share-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .eval-share-actions{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
     .eval-share-actions button{min-height:42px;border:1px solid #447da4;border-radius:10px;background:#123b5b;color:#fff;font:600 13px system-ui;cursor:pointer}
     .eval-share-actions button:focus-visible{outline:2px solid #fff;outline-offset:2px}
     #eco360-status{grid-column:1/-1;margin:0;font-size:12px;color:#a8d9f4}
@@ -319,7 +319,6 @@ body.jarvis-intro-open{overflow:hidden}
             <div class="ico" aria-hidden="true">↗</div><div class="copy"><strong>Link Evaluación 360</strong><span>Distribuir el acceso a los evaluadores.</span></div>
             <div class="eval-share-actions">
               <button type="button" id="eco360-copy">Copiar enlace</button>
-              <button type="button" id="eco360-share">Compartir</button>
               <p id="eco360-status" role="status" aria-live="polite"></p>
               <input id="eco360-fallback" aria-label="Enlace Evaluación 360" readonly hidden value="https://arqlal-byte.github.io/EvaluacionECO360/">
             </div>
@@ -482,19 +481,14 @@ body.jarvis-intro-open{overflow:hidden}
 (function(){
   'use strict';
   const url='https://arqlal-byte.github.io/EvaluacionECO360/';
-  const copy=document.getElementById('eco360-copy'), share=document.getElementById('eco360-share'), status=document.getElementById('eco360-status'), fallback=document.getElementById('eco360-fallback');
-  if(!copy||!share||!status||!fallback)return;
+  const copy=document.getElementById('eco360-copy'), status=document.getElementById('eco360-status'), fallback=document.getElementById('eco360-fallback');
+  if(!copy||!status||!fallback)return;
   async function copyLink(){
     fallback.hidden=true;
     try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(url);status.textContent='Enlace copiado.';}
     catch(e){fallback.hidden=false;fallback.focus();fallback.select();fallback.setSelectionRange(0,url.length);try{if(document.execCommand('copy')){fallback.hidden=true;status.textContent='Enlace copiado.';return;}}catch(e){}status.textContent='Selecciona y copia el enlace.';}
   }
   copy.addEventListener('click',copyLink);
-  share.addEventListener('click',async function(){
-    if(typeof navigator.share!=='function'){await copyLink();return;}
-    try{await navigator.share({title:'Evaluación 360 ECO',url:url});status.textContent='';}
-    catch(e){if(e.name!=='AbortError')await copyLink();}
-  });
 })();
 </script>
 </body>
