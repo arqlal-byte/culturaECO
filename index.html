@@ -206,6 +206,25 @@ body.jarvis-intro-open{overflow:hidden}
     .nom-disabled-card .arrow{display:none}
     .nom035-view .assistant-top-link{max-width:125px}
     .nom035-view .assistant-top-link span{overflow-wrap:anywhere}
+
+    /* Estados visuales de integración y distribución de Evaluación 360. */
+    .card.module-card-waiting{grid-template-columns:52px minmax(0,1fr);cursor:default;border-color:#365b76;background:linear-gradient(145deg,#132a41,#0d1d30);box-shadow:none}
+    .module-card-waiting:hover,.module-card-waiting:active{transform:none;border-color:#365b76;box-shadow:none}
+    .module-card-waiting .ico{background:#234965;color:#b5d5e9;box-shadow:none}
+    .module-card-waiting .connection-owner{font-weight:650;color:#c4d8e8}
+    .module-card-waiting .connection-state{display:flex;align-items:center;gap:5px;font-weight:700;color:#82d8ff;font-size:12px}
+    .connection-gif{width:24px;height:24px;flex:0 0 24px;background:center/contain no-repeat url("data:image/gif;base64,R0lGODlhGAAYAIMAAAAAABRBaSBXfSxtkTiDpUSZuVCvzVzF4Wjb9QAAAAAAAAAAAAAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQJCgAAACwAAAAAGAAYAAAIVwABCBxIsKDBgwgTKlzI0GCAhgkDSIQoEEHBhwMFLETAEaGAjxsVaqRIsqRJigcoDjB4oGXDATBZqjxJ06QBhQQWGtiJkIBPnThNFqgJoIBRokOJKm0YEAAh+QQJCgAAACwDAAMAEwATAIMAAAAUQWkgV30sbZE4g6VEmblQr81cxeFo2/UAAAAAAAAAAAAAAAAAAAAAAAAAAAAITwABCBw4EAHBgwgFIliYkOCBgwYHBkB4oGLDABgpNhQ4caPHjyBDIjQgEoAAAAZShhTAEmXJkyVjeizgcQDCAjgbDth5s2ZIAjIJCA26MSAAIfkECQoAAAAsAwADABMAEwCDAAAAFEFpIFd9LG2ROIOlRJm5UK/NXMXhaNv1AAAAAAAAAAAAAAAAAAAAAAAAAAAACE8AAQgcOPAAwYMIBR5YmJCggYMGByJAaKBiQwQYKTYUOHGjx48gQyIsIBJAAAAFUoYMwBJlyZMlY3ok4FEAQgI4GwrYebNmyAEyBwgNujEgACH5BAkKAAAALAMAAwATABMAgwAAABRBaSBXfSxtkTiDpUSZuVCvzVzF4Wjb9QAAAAAAAAAAAAAAAAAAAAAAAAAAAAhPAAEIHDjQAMGDCAUaWJiQYIGDBgceQFigYsMDGCk2FDhxo8ePIEMiJCASAAIABFKGRMASZcmTJWN6HOAxAMIBOBsG2HmzZkgBMgUIDboxIAAh+QQJCgAAACwDAAMAEwATAIMAAAAUQWkgV30sbZE4g6VEmblQr81cxeFo2/UAAAAAAAAAAAAAAAAAAAAAAAAAAAAITwABCBw4sADBgwgFFliYkCCBgwYHGkBIoGJDAxgpNhQ4caPHjyBDIhwgEsABAANShjzAEmXJkyVjehTgEQFCATgbIth5s2bIADIDCA26MSAAIfkECQoAAAAsAwADABMAEwCDAAAAFEFpIFd9LG2ROIOlRJm5UK/NXMXhaNv1AAAAAAAAAAAAAAAAAAAAAAAAAAAACE8AAQgcOJAAwYMIBRJYmJDggIMGBxZAOKBiwwIYKTYUOHGjx48gQyIUIBKAAQACUoY0wBJlyZMlY3oM4PEAwgA4Gx7YebNmSAQyEQgNujEgACH5BAkKAAAALAMAAwATABMAgwAAABRBaSBXfSxtkTiDpUSZuVCvzVzF4Wjb9QAAAAAAAAAAAAAAAAAAAAAAAAAAAAhPAAEIHDhwAMGDCAUOWJiQoICDBgcSQCigYkMCGCk2FDhxo8ePIEMiDCASQAEAAVKGLMASZcmTJWN6RODRAEIEOBsa2HmzZsgDMg8IDboxIAAh+QQJCgAAACwDAAMAEwATAIMAAAAUQWkgV30sbZE4g6VEmblQr81cxeFo2/UAAAAAAAAAAAAAAAAAAAAAAAAAAAAITwABCBw4UADBgwgFCliYkGCAgwYHDkAYoGLDARgpNhQ4caPHjyBDIkQgEgABAAhShiTAEmXJkyVjejzgsQDCAzgbFth5s2ZIAzINCA26MSAAOw==")}
+    .card.eval-share-card{grid-template-columns:52px minmax(0,1fr);cursor:default}
+    .eval-share-card:active{transform:none}
+    .eval-share-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .eval-share-actions button{min-height:42px;border:1px solid #447da4;border-radius:10px;background:#123b5b;color:#fff;font:600 13px system-ui;cursor:pointer}
+    .eval-share-actions button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+    #eco360-status{grid-column:1/-1;margin:0;font-size:12px;color:#a8d9f4}
+    #eco360-status:empty{display:none}
+    #eco360-fallback{grid-column:1/-1;width:100%;background:#0c2134;border:1px solid #447da4;border-radius:6px;color:#fff;padding:8px}
+    #eco360-fallback[hidden]{display:none}
+    @media(max-width:640px){.card.module-card-waiting,.card.eval-share-card{grid-template-columns:46px minmax(0,1fr)}}
+    @media(prefers-reduced-motion:reduce){.connection-gif{display:none}}
 </style>
 </head>
 <body>
@@ -256,11 +275,11 @@ body.jarvis-intro-open{overflow:hidden}
           <a class="card module-card module-card-primary" href="#modelo-cultural" aria-label="Abrir módulo Modelo Cultural"><div class="ico" aria-hidden="true">♧</div><div class="copy"><strong>Modelo Cultural</strong><span>Acceder a las aplicaciones disponibles</span></div><div class="arrow" aria-hidden="true">›</div></a>
 <a class="card module-card module-card-primary" href="#nom-035" aria-label="Abrir módulo NOM-035"><div class="ico" aria-hidden="true">◉</div><div class="copy"><strong>NOM-035</strong><span>Asistente disponible</span></div><div class="arrow" aria-hidden="true">›</div></a>
 <a class="card module-card module-card-primary" href="#desarrollo-talento" aria-label="Abrir módulo Desarrollo de Talento"><div class="ico" aria-hidden="true">♙</div><div class="copy"><strong>Desarrollo de Talento</strong><span>Acceder a las aplicaciones disponibles</span></div><div class="arrow" aria-hidden="true">›</div></a>
-<div class="card module-card module-card-inactive" aria-disabled="true"><div class="ico" aria-hidden="true">▥</div><div class="copy"><strong>Indicadores</strong><span>Próximamente</span></div><div class="arrow" aria-hidden="true"></div></div>
-<div class="card module-card module-card-inactive" aria-disabled="true"><div class="ico" aria-hidden="true">▤</div><div class="copy"><strong>Compensaciones</strong><span>Próximamente</span></div><div class="arrow" aria-hidden="true"></div></div>
+<div class="card module-card module-card-waiting" aria-disabled="true"><div class="ico" aria-hidden="true">▥</div><div class="copy"><strong>Indicadores</strong><span>Provienen del BSC y de los Objetivos de Contribución</span><span class="connection-owner">Responsable: Ruben Castillo</span><span class="connection-state"><span class="connection-gif" aria-hidden="true"></span>En espera de conexión</span></div></div>
+<div class="card module-card module-card-waiting" aria-disabled="true"><div class="ico" aria-hidden="true">▤</div><div class="copy"><strong>Compensaciones</strong><span>Provienen del Sistema de Comisiones</span><span class="connection-owner">Responsable: Alejandro Nieblas</span><span class="connection-state"><span class="connection-gif" aria-hidden="true"></span>En espera de conexión</span></div></div>
 <div class="card module-card module-card-inactive" aria-disabled="true"><div class="ico" aria-hidden="true">◌</div><div class="copy"><strong>Clima Laboral</strong><span>Próximamente</span></div><div class="arrow" aria-hidden="true"></div></div>
 <div class="card module-card module-card-inactive" aria-disabled="true"><div class="ico" aria-hidden="true">↗</div><div class="copy"><strong>Rutas de Desarrollo de Puestos</strong><span>Próximamente</span></div><div class="arrow" aria-hidden="true"></div></div>
-<div class="card module-card module-card-inactive" aria-disabled="true"><div class="ico" aria-hidden="true">✓</div><div class="copy"><strong>OT’s y Evaluación de Desempeño</strong><span>Próximamente</span></div><div class="arrow" aria-hidden="true"></div></div>
+<div class="card module-card module-card-waiting" aria-disabled="true"><div class="ico" aria-hidden="true">✓</div><div class="copy"><strong>OT’s y Evaluación de Desempeño</strong><span>Cumplimiento a tareas, responsabilidades y funciones del puesto</span><span class="connection-owner">Responsable: Ruben Castillo</span><span class="connection-state"><span class="connection-gif" aria-hidden="true"></span>En espera de conexión</span></div></div>
         </div>
       </section>
     </main>
@@ -286,7 +305,16 @@ body.jarvis-intro-open{overflow:hidden}
         <div class="ico">▥</div><div class="copy"><strong>Dashboard Modelo Cultural</strong><span>Información clave para la toma de decisiones.</span></div><div class="arrow">›</div>
       </a>
 
-          <a class="card card-eval" href="https://script.google.com/macros/s/AKfycbyYfau3oEdwrb4eoPjep-LbJijamSxF78QTVdj9jiNhP0DeMRJWCwb5zkKhMhMz8H7I/exec?page=admin" aria-label="Evaluación 360"><div class="ico">◉</div><div class="copy"><strong>Evaluación 360</strong><span>Evaluación de líderes desde distintas perspectivas.</span></div><div class="arrow">›</div></a>
+          <a class="card card-eval" href="https://script.google.com/macros/s/AKfycbyYfau3oEdwrb4eoPjep-LbJijamSxF78QTVdj9jiNhP0DeMRJWCwb5zkKhMhMz8H7I/exec?page=admin" aria-label="Administración Evaluación 360"><div class="ico">◉</div><div class="copy"><strong>Administración Evaluación 360</strong><span>Evaluación de líderes desde distintas perspectivas.</span></div><div class="arrow">›</div></a>
+          <div class="card eval-share-card" aria-label="Link Evaluación 360">
+            <div class="ico" aria-hidden="true">↗</div><div class="copy"><strong>Link Evaluación 360</strong><span>Distribuir el acceso a los evaluadores.</span></div>
+            <div class="eval-share-actions">
+              <button type="button" id="eco360-copy">Copiar enlace</button>
+              <button type="button" id="eco360-share">Compartir</button>
+              <p id="eco360-status" role="status" aria-live="polite"></p>
+              <input id="eco360-fallback" aria-label="Enlace Evaluación 360" readonly hidden value="https://arqlal-byte.github.io/EvaluacionECO360/">
+            </div>
+          </div>
           <a class="card card-feature" href="https://arqlal-byte.github.io/centro-administracion-eco/" aria-label="Centro de Administración">
         <div class="ico">▦</div><div class="copy"><strong>Centro de Administración</strong><span>Acceso a las herramientas de administración ECO.</span></div><div class="arrow">›</div>
       </a>
@@ -453,6 +481,25 @@ body.jarvis-intro-open{overflow:hidden}
       } catch (error) { /* El portal continúa disponible en línea sin PWA. */ }
     });
   }
+</script>
+<script>
+(function(){
+  'use strict';
+  const url='https://arqlal-byte.github.io/EvaluacionECO360/';
+  const copy=document.getElementById('eco360-copy'), share=document.getElementById('eco360-share'), status=document.getElementById('eco360-status'), fallback=document.getElementById('eco360-fallback');
+  if(!copy||!share||!status||!fallback)return;
+  async function copyLink(){
+    fallback.hidden=true;
+    try{if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(url);status.textContent='Enlace copiado.';}
+    catch(e){fallback.hidden=false;fallback.focus();fallback.select();fallback.setSelectionRange(0,url.length);try{if(document.execCommand('copy')){fallback.hidden=true;status.textContent='Enlace copiado.';return;}}catch(e){}status.textContent='Selecciona y copia el enlace.';}
+  }
+  copy.addEventListener('click',copyLink);
+  share.addEventListener('click',async function(){
+    if(typeof navigator.share!=='function'){await copyLink();return;}
+    try{await navigator.share({title:'Evaluación 360 ECO',url:url});status.textContent='';}
+    catch(e){if(e.name!=='AbortError')await copyLink();}
+  });
+})();
 </script>
 </body>
 </html>
