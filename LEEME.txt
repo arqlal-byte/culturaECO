@@ -1,0 +1,8 @@
+CULTURA ECO — PUERTA DE ENTRADA INSTITUCIONAL
+Versión limpia: 2026-12-15.
+
+Este repositorio público contiene exclusivamente la bienvenida animada de Nexo,
+los recursos visuales originales y los archivos de la aplicación web instalable.
+El botón Continuar dirige al portal corporativo de Google Apps Script.
+El acceso y los módulos administrativos se gestionan en el portal corporativo.
+No publicar aquí enlaces administrativos, credenciales ni datos de colaboradores.

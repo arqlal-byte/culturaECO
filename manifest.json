@@ -1,0 +1,18 @@
+{
+  "name": "Ecosistema de Capital Humano ECO",
+  "short_name": "Ecosistema ECO",
+  "description": "Acceso al Ecosistema de Evaluación y Desarrollo del Capital Humano",
+  "start_url": "./?v=5",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050a12",
+  "theme_color": "#050d19",
+  "icons": [
+    {
+      "src": "./icon.png?v=5",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
